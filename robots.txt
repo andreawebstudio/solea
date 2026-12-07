@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /
+# Fase di sviluppo: rimuovere il blocco e aggiungere la Sitemap alla pubblicazione
