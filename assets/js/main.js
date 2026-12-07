@@ -343,14 +343,14 @@
         if (!en.isIntersecting) return;
         const el = en.target;
         if (el.matches("[data-philosophy]")) el.classList.add("is-drawn");
-        if (el.matches("[data-timeline]")) { el.classList.add("is-active"); requestAnimationFrame(() => el.style.setProperty("--progress", "1")); }
+        if (el.matches("[data-timeline]")) { el.classList.add("is-active"); requestAnimationFrame(() => el.style.setProperty("--progress", "1")); setTimeout(() => el.classList.add("is-done"), 2600); }
         fx.unobserve(el);
       });
     }, { threshold: 0.3 });
     $$("[data-philosophy], [data-timeline]").forEach((el) => fx.observe(el));
   } else {
     $$("[data-philosophy]").forEach((el) => el.classList.add("is-drawn"));
-    $$("[data-timeline]").forEach((el) => { el.classList.add("is-active"); el.style.setProperty("--progress", "1"); });
+    $$("[data-timeline]").forEach((el) => { el.classList.add("is-active", "is-done"); el.style.setProperty("--progress", "1"); });
   }
 
   /* ---------- Prezzi e abbonamenti per disciplina (modal) ---------- */
@@ -426,14 +426,8 @@
     const form = $("[data-contact-form]");
     if (!form) return;
     const endpoint = (CFG.contact || {}).formEndpoint;
-    const notice = $("[data-form-notice]", form);
     const status = $("[data-form-status]", form);
     const submit = $("button[type=submit]", form);
-
-    if (!endpoint) {
-      notice.hidden = false;
-      notice.textContent = "Il servizio di invio delle richieste sarà disponibile prossimamente. Nel frattempo puoi seguire gli aggiornamenti sull'apertura tramite il profilo Instagram di Francesca.";
-    }
 
     const rules = {
       name: (v) => v.trim().length < 2 ? "Inserisci il tuo nome e cognome." : "",
