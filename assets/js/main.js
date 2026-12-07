@@ -142,16 +142,16 @@
     const list = $("[data-team-list]");
     (CFG.extraTeachers || []).filter((t) => t && t.name && t.photo && t.bio && t.bio.length).forEach((t) => {
       const el = document.createElement("article");
-      el.className = "teacher reveal is-visible";
+      el.className = "founder reveal is-visible";
       el.innerHTML = `
-        <div class="teacher-photo"><img src="${esc(t.photo)}" alt="${esc(t.photoAlt || "Ritratto di " + t.name)}" loading="lazy" width="800" height="800"></div>
-        <div class="teacher-text">
+        <div class="founder-photo"><img src="${esc(t.photo)}" alt="${esc(t.photoAlt || "Ritratto di " + t.name)}" loading="lazy" width="800" height="800"></div>
+        <div class="founder-text">
+          ${t.role ? `<p class="founder-label">${esc(t.role)}</p>` : ""}
           <h3>${esc(t.name)}</h3>
-          ${t.role ? `<p class="teacher-role">${esc(t.role)}</p>` : ""}
           ${t.bio.map((p) => `<p>${esc(p)}</p>`).join("")}
           ${t.instagram ? `<a class="text-link" href="${esc(t.instagram)}" target="_blank" rel="noopener">Instagram<span class="sr-only"> (si apre in una nuova scheda)</span></a>` : ""}
         </div>`;
-      el.style.marginTop = "4rem";
+      el.style.marginTop = "1.25rem";
       list.parentNode.appendChild(el);
     });
   })();
